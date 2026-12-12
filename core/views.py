@@ -73,10 +73,43 @@ class CompanyDashboardView(RoleRequiredMixin):
 
     def get(self, request):
         profile = getattr(request.user, "company_profile", None)
+        if profile:
+            applications = InternshipApplication.objects.filter(
+                offer__company=profile,
+            )
+            recruitment_counts = applications.aggregate(
+                total=Count("id"),
+                pending=Count("id", filter=Q(status=InternshipApplication.Status.PENDING)),
+                under_review=Count(
+                    "id",
+                    filter=Q(status=InternshipApplication.Status.UNDER_REVIEW),
+                ),
+                accepted=Count(
+                    "id",
+                    filter=Q(status=InternshipApplication.Status.ACCEPTED),
+                ),
+            )
+            offer_counts = profile.internship_offers.aggregate(
+                total=Count("id"),
+                published=Count("id", filter=Q(is_active=True)),
+            )
+            recent_applications = applications.select_related(
+                "student",
+                "offer",
+            )[:5]
+        else:
+            recruitment_counts = {"total": 0, "pending": 0, "under_review": 0, "accepted": 0}
+            offer_counts = {"total": 0, "published": 0}
+            recent_applications = InternshipApplication.objects.none()
         return render(
             request,
             "core/company_dashboard.html",
-            {"profile": profile},
+            {
+                "profile": profile,
+                "recruitment_counts": recruitment_counts,
+                "offer_counts": offer_counts,
+                "recent_applications": recent_applications,
+            },
         )
 
 

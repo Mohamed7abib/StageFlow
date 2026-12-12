@@ -8,5 +8,33 @@
 {% if profile and not profile.is_verified %}
 <div class="alert alert-warning">Your company is <strong>{{ profile.get_verification_status_display }}</strong>. Publication will be enabled after administrator verification.</div>
 {% endif %}
-<div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Company profile</h2><a class="btn btn-primary" href="{% url 'companies:profile_edit' %}">Manage profile</a></div></div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Published offers</div><div class="fs-3 fw-semibold">{{ offer_counts.published|default:0 }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Total applicants</div><div class="fs-3 fw-semibold">{{ recruitment_counts.total|default:0 }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Pending review</div><div class="fs-3 fw-semibold">{{ recruitment_counts.pending|default:0 }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Accepted candidates</div><div class="fs-3 fw-semibold text-success">{{ recruitment_counts.accepted|default:0 }}</div></div></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <h2 class="h5">Company profile</h2>
+            <p class="text-secondary">Keep your organization details current for students.</p>
+            <a class="btn btn-outline-primary" href="{% url 'companies:profile_edit' %}">Manage profile</a>
+            <a class="btn btn-primary ms-2" href="{% url 'companies:offer_list' %}">Manage offers</a>
+        </div></div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <h2 class="h5 mb-3">Recent applications</h2>
+            {% for application in recent_applications %}
+            <div class="d-flex justify-content-between align-items-center gap-3 border-top py-3">
+                <div><div class="fw-semibold">{{ application.offer.title }}</div><div class="small text-secondary">{{ application.student.user.get_full_name|default:application.student.user.email }}</div></div>
+                <span class="badge text-bg-warning">{{ application.get_status_display }}</span>
+            </div>
+            {% empty %}
+            <div class="text-center text-secondary py-4"><i class="bi bi-inbox fs-2"></i><p class="mb-0 mt-2">No applicants yet.</p></div>
+            {% endfor %}
+        </div></div>
+    </div>
+</div>
 {% endblock %}

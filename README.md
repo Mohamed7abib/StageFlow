@@ -97,6 +97,13 @@ media serving is intentionally disabled for private CV files. Students can
 search verified, active, unexpired offers, inspect details, apply once, view
 their own application history, and withdraw pending or under-review applications.
 
+## Company Module
+
+Companies can edit their profile, manage internship offer drafts, and publish
+offers after verification. Company offer routes are scoped to the current
+company. Administrators can verify/reject company profiles from Django admin,
+and company dashboard statistics are queried from actual offers/applications.
+
 ## Documentation
 
 - [Requirements](docs/requirements.md)

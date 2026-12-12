@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{% if offer %}Edit{% else %}Create{% endif %} internship offer - StageFlow{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <a class="small text-decoration-none" href="{% url 'companies:offer_list' %}"><i class="bi bi-arrow-left me-1"></i>Offers</a>
+        <div class="card border-0 shadow-sm mt-3">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="h3 mb-2">{% if offer %}Edit offer{% else %}Create internship offer{% endif %}</h1>
+                {% if not company.is_verified %}<p class="text-secondary">Your offer can be saved as a draft. Publishing is enabled after administrator verification.</p>{% endif %}
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        {% if field.field.widget.input_type == "checkbox" %}
+                        <div class="form-check">
+                            {{ field }}
+                            <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        </div>
+                        {% else %}
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% endif %}
+                        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                        {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:" " }}</div>{% endif %}
+                    </div>
+                    {% endfor %}
+                    <button class="btn btn-primary" type="submit">Save offer</button>
+                    <a class="btn btn-outline-secondary ms-2" href="{% url 'companies:offer_list' %}">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

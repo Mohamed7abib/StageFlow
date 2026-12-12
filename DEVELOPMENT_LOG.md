@@ -96,3 +96,31 @@
 
 **Next phase**
 - Phase 6 — Company module.
+
+## Phase 6 — Company Module
+
+**Status:** Complete
+
+**Implemented**
+- Company profiles remain editable without exposing verification fields.
+- Company offer listing, creation, editing, and deactivation are scoped to the
+  authenticated company profile.
+- Unverified companies may save inactive drafts but cannot publish offers.
+- Administrator actions verify or reject selected company profiles.
+- Company dashboard displays database-derived offer/applicant/pending/accepted
+  counts and recent applicants.
+- Responsive offer management pages include draft/published states and empty
+  state handling.
+
+**Validation**
+- Full suite: 35 tests passed.
+- Django system check: no issues.
+- Migration drift check: no changes detected.
+- Ownership isolation, verified publishing, draft creation, and live statistics
+  are covered by tests.
+
+**Commit**
+- Pending final Git operation.
+
+**Next phase**
+- Phase 7 — Internship and Application Modules.
