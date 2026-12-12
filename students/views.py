@@ -1,14 +1,16 @@
 from django.contrib import messages
-from django.db import IntegrityError, transaction
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.db.models import Q
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from accounts.views import RoleRequiredMixin
+from applications.forms import ApplicationSubmissionForm
 from applications.models import InternshipApplication
+from applications.services import submit_application, transition_application
 from internships.models import InternshipOffer
-from .forms import InternshipApplicationForm, StudentProfileForm
+from .forms import StudentProfileForm
 from .models import StudentProfile
 
 
@@ -127,7 +129,11 @@ class InternshipOfferDetailView(RoleRequiredMixin):
         return render(
             request,
             "students/offer_detail.html",
-            {"offer": offer, "already_applied": already_applied},
+            {
+                "offer": offer,
+                "already_applied": already_applied,
+                "form": ApplicationSubmissionForm(),
+            },
         )
 
 
@@ -151,7 +157,7 @@ class InternshipApplicationCreateView(RoleRequiredMixin):
             user=request.user,
             defaults={"university": "", "specialization": "", "academic_year": ""},
         )
-        form = InternshipApplicationForm(request.POST)
+        form = ApplicationSubmissionForm(request.POST, request.FILES)
         if not form.is_valid():
             return render(
                 request,
@@ -160,28 +166,15 @@ class InternshipApplicationCreateView(RoleRequiredMixin):
             )
 
         try:
-            with transaction.atomic():
-                locked_offer = InternshipOffer.objects.select_for_update().get(pk=offer.pk)
-                if (
-                    not locked_offer.is_active
-                    or locked_offer.application_deadline < timezone.localdate()
-                    or not locked_offer.company.is_verified
-                ):
-                    messages.error(request, "This opportunity is no longer accepting applications.")
-                    return redirect("students:offer_detail", pk=offer.pk)
-                accepted_count = locked_offer.applications.filter(
-                    status=InternshipApplication.Status.ACCEPTED,
-                ).count()
-                if accepted_count >= locked_offer.available_positions:
-                    messages.error(request, "All positions for this opportunity have been filled.")
-                    return redirect("students:offer_detail", pk=offer.pk)
-                application = form.save(commit=False)
-                application.student = profile
-                application.offer = locked_offer
-                application.save()
-        except IntegrityError:
-            messages.error(request, "You have already applied for this opportunity.")
-            return redirect("students:application_history")
+            submit_application(
+                student=profile,
+                offer_id=offer.pk,
+                cover_message=form.cleaned_data["cover_message"],
+                documents=form.cleaned_data["documents"],
+            )
+        except ValidationError as exc:
+            messages.error(request, exc.messages[0])
+            return redirect("students:offer_detail", pk=offer.pk)
 
         messages.success(request, "Your application was submitted successfully.")
         return redirect("students:application_history")
@@ -195,6 +188,7 @@ class StudentApplicationHistoryView(RoleRequiredMixin):
         applications = (
             InternshipApplication.objects.filter(student=profile)
             .select_related("offer", "offer__company")
+            .prefetch_related("documents")
             if profile
             else InternshipApplication.objects.none()
         )
@@ -214,13 +208,14 @@ class StudentApplicationWithdrawView(RoleRequiredMixin):
             pk=pk,
             student__user=request.user,
         )
-        if application.status not in {
-            InternshipApplication.Status.PENDING,
-            InternshipApplication.Status.UNDER_REVIEW,
-        }:
-            messages.error(request, "This application can no longer be withdrawn.")
+        try:
+            transition_application(
+                application_id=application.pk,
+                actor=request.user,
+                new_status=InternshipApplication.Status.WITHDRAWN,
+            )
+        except (ValidationError, PermissionDenied) as exc:
+            messages.error(request, str(exc))
             return redirect("students:application_history")
-        application.status = InternshipApplication.Status.WITHDRAWN
-        application.save(update_fields=("status", "updated_at"))
         messages.success(request, "Application withdrawn.")
         return redirect("students:application_history")

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Review applicant - StageFlow{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <a class="small text-decoration-none" href="{% url 'companies:application_list' %}"><i class="bi bi-arrow-left me-1"></i>Applicants</a>
+        <div class="card border-0 shadow-sm mt-3">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between gap-3">
+                    <div>
+                        <h1 class="h3 mb-1">{{ application.student.user.get_full_name|default:application.student.user.email }}</h1>
+                        <p class="text-secondary">{{ application.offer.title }} · {{ application.submitted_at|date:"M j, Y" }}</p>
+                    </div>
+                    <span class="badge text-bg-warning align-self-start">{{ application.get_status_display }}</span>
+                </div>
+                <div class="row g-3 my-3">
+                    <div class="col-sm-6"><div class="small text-secondary">University</div>{{ application.student.university|default:"Not provided" }}</div>
+                    <div class="col-sm-6"><div class="small text-secondary">Department</div>{{ application.student.department|default:"Not provided" }}</div>
+                    <div class="col-sm-6"><div class="small text-secondary">Specialization</div>{{ application.student.specialization }}</div>
+                    <div class="col-sm-6"><div class="small text-secondary">Academic year</div>{{ application.student.academic_year }}</div>
+                    <div class="col-12"><div class="small text-secondary">Skills</div>{{ application.student.skills|default:"Not provided" }}</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 my-3">
+                    {% if application.student.cv %}
+                    <a class="btn btn-outline-primary" href="{% url 'companies:applicant_cv_download' application.pk %}"><i class="bi bi-file-earmark-pdf me-1"></i>Download CV</a>
+                    {% endif %}
+                    {% for document in application.documents.all %}
+                    <a class="btn btn-outline-secondary" href="{% url 'applications:document_download' document.pk %}"><i class="bi bi-paperclip me-1"></i>{{ document.title }}</a>
+                    {% endfor %}
+                </div>
+                <h2 class="h5 mt-4">Application message</h2>
+                <div class="p-3 bg-light rounded">{{ application.cover_message|default:"No message provided."|linebreaks }}</div>
+                {% if application.status == "pending" or application.status == "under_review" %}
+                <form method="post" action="{% url 'companies:application_status' application.pk %}" class="mt-4">
+                    {% csrf_token %}
+                    <label class="form-label" for="{{ status_form.status.id_for_label }}">Update status</label>
+                    {{ status_form.status }}
+                    {% if status_form.status.errors %}<div class="text-danger small">{{ status_form.status.errors|join:" " }}</div>{% endif %}
+                    <button class="btn btn-primary mt-2" type="submit">Save status</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -104,6 +104,15 @@ offers after verification. Company offer routes are scoped to the current
 company. Administrators can verify/reject company profiles from Django admin,
 and company dashboard statistics are queried from actual offers/applications.
 
+## Applications
+
+Student applications are unique per offer. The server verifies deadlines,
+company verification, and accepted position capacity. Company reviewers can
+only access applicants for their own offers and can use server-validated status
+transitions. Supporting PDFs and CVs are downloaded through authorization
+checks rather than public media links. Important submission and status events
+create internal notifications.
+
 ## Documentation
 
 - [Requirements](docs/requirements.md)

@@ -27,11 +27,17 @@
                 {% if already_applied %}
                 <div class="alert alert-info mb-0">You have already submitted an application for this offer. <a href="{% url 'students:application_history' %}">View application history</a>.</div>
                 {% else %}
-                <form method="post" action="{% url 'students:apply' offer.pk %}">
+                <form method="post" enctype="multipart/form-data" action="{% url 'students:apply' offer.pk %}">
                     {% csrf_token %}
-                    <label class="form-label" for="id_cover_message">Application message</label>
-                    <textarea class="form-control" name="cover_message" id="id_cover_message" rows="5" placeholder="Introduce yourself and explain your interest."></textarea>
-                    {% if form and form.cover_message.errors %}<div class="text-danger small mt-1">{{ form.cover_message.errors|join:" " }}</div>{% endif %}
+                    <label class="form-label" for="{{ form.cover_message.id_for_label }}">Application message</label>
+                    {{ form.cover_message }}
+                    {% if form.cover_message.errors %}<div class="text-danger small mt-1">{{ form.cover_message.errors|join:" " }}</div>{% endif %}
+                    <div class="mt-3">
+                        <label class="form-label" for="{{ form.documents.id_for_label }}">Supporting documents (optional)</label>
+                        {{ form.documents }}
+                        {% if form.documents.help_text %}<div class="form-text">{{ form.documents.help_text }}</div>{% endif %}
+                        {% if form.documents.errors %}<div class="text-danger small mt-1">{{ form.documents.errors|join:" " }}</div>{% endif %}
+                    </div>
                     <button class="btn btn-primary mt-3" type="submit"><i class="bi bi-send me-1"></i>Submit application</button>
                 </form>
                 {% endif %}

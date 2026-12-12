@@ -125,3 +125,31 @@
 
 **Next phase**
 - Phase 7 — Internship and Application Modules.
+
+## Phase 7 — Internship and Application Modules
+
+**Status:** Complete
+
+**Implemented**
+- Added multiple private PDF supporting documents with size/type/signature
+  validation and authorization-checked downloads.
+- Added company-only applicant lists and candidate details scoped to the owning
+  company's offers, including CV download after checking ownership.
+- Added validated Pending/Under Review/Accepted/Rejected/Withdrawn transitions.
+- Added duplicate/deadline/verified-company/position checks and accepted-seat
+  capacity enforcement inside transactions.
+- Added internal notifications for new applications, decisions, and withdrawals.
+- Added student-owned application history and company-side applicant review.
+
+**Validation**
+- Full suite: 42 tests passed.
+- Django system check: no issues.
+- Migration drift check: no changes detected.
+- Application documents, private downloads, ownership, notification triggers,
+  allowed status changes, and acceptance capacity are covered.
+
+**Commit**
+- Pending final Git operation.
+
+**Next phase**
+- Phase 8 — Teacher and Supervision Module.

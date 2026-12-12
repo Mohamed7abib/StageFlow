@@ -12,7 +12,12 @@
             <tbody>
                 {% for application in applications %}
                 <tr>
-                    <td><a class="fw-semibold text-decoration-none" href="{% url 'students:offer_detail' application.offer.pk %}">{{ application.offer.title }}</a></td>
+                    <td>
+                        <a class="fw-semibold text-decoration-none" href="{% url 'students:offer_detail' application.offer.pk %}">{{ application.offer.title }}</a>
+                        {% if application.documents.all %}
+                        <div class="small mt-1">{% for document in application.documents.all %}<a href="{% url 'applications:document_download' document.pk %}">{{ document.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+                        {% endif %}
+                    </td>
                     <td>{{ application.offer.company.name }}</td>
                     <td>{{ application.submitted_at|date:"M j, Y" }}</td>
                     <td><span class="badge text-bg-{% if application.status == 'accepted' %}success{% elif application.status == 'rejected' %}secondary{% elif application.status == 'withdrawn' %}dark{% else %}warning{% endif %}">{{ application.get_status_display }}</span></td>
