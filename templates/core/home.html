@@ -3,20 +3,33 @@
 {% block title %}StageFlow - Internship Management{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-lg-8 text-center py-5">
-        <span class="badge text-bg-primary mb-3">StageFlow</span>
-        <h1 class="display-5 fw-bold">Internship and PFE Management</h1>
-        <p class="lead text-secondary mt-3">
-            The StageFlow Django foundation is initialized and ready for the
-            student, company, teacher, supervision, notification, and administration modules.
-        </p>
-        <a class="btn btn-primary me-2" href="{% url 'accounts:login' %}">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Sign in
-        </a>
-        <a class="btn btn-outline-primary" href="{% url 'accounts:student_register' %}">
-            Create student account
-        </a>
+<section class="landing-hero rounded-4 p-4 p-md-5 mb-5">
+    <div class="row align-items-center g-4 py-lg-4">
+        <div class="col-lg-8">
+            <span class="badge rounded-pill text-bg-primary mb-3">Internship and PFE Management</span>
+            <h1 class="display-4 fw-bold mb-3">Your next opportunity, organized.</h1>
+            <p class="lead text-secondary mb-4">StageFlow brings students, companies, and university supervisors together in one clear journey—from discovering an internship to completing its final evaluation.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary btn-lg" href="{% url 'accounts:student_register' %}"><i class="bi bi-mortarboard me-2"></i>Join as a student</a>
+                <a class="btn btn-outline-primary btn-lg" href="{% url 'accounts:company_register' %}">Register a company</a>
+            </div>
+            <p class="small text-secondary mt-3 mb-0">Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block" aria-hidden="true">
+            <div class="landing-illustration mx-auto">
+                <i class="bi bi-briefcase-fill"></i>
+                <span class="landing-dot landing-dot-one"></span>
+                <span class="landing-dot landing-dot-two"></span>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+<section aria-labelledby="how-it-works-heading">
+    <div class="text-center mb-4"><h2 class="h3" id="how-it-works-heading">One connected experience</h2><p class="text-secondary">The right tools for every stage of the internship journey.</p></div>
+    <div class="row g-3">
+        <div class="col-md-4"><article class="card border-0 shadow-sm h-100"><div class="card-body p-4"><span class="landing-step">01</span><h3 class="h5 mt-3">Discover and apply</h3><p class="text-secondary mb-0">Explore verified internship offers, submit your application, and follow each update from your dashboard.</p></div></article></div>
+        <div class="col-md-4"><article class="card border-0 shadow-sm h-100"><div class="card-body p-4"><span class="landing-step">02</span><h3 class="h5 mt-3">Coordinate the work</h3><p class="text-secondary mb-0">Companies review candidates while students and supervisors stay connected around progress and reports.</p></div></article></div>
+        <div class="col-md-4"><article class="card border-0 shadow-sm h-100"><div class="card-body p-4"><span class="landing-step">03</span><h3 class="h5 mt-3">Complete with confidence</h3><p class="text-secondary mb-0">Share reports securely, receive actionable feedback, and record the final internship evaluation.</p></div></article></div>
+    </div>
+</section>
 {% endblock %}

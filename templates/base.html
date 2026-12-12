@@ -32,6 +32,18 @@
             </button>
             <div class="collapse navbar-collapse" id="stageflowNav">
                 <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    {% if request.user.role == "student" %}
+                    <a class="nav-link" href="{% url 'students:offer_list' %}">Browse internships</a>
+                    <a class="nav-link" href="{% url 'students:application_history' %}">My applications</a>
+                    <a class="nav-link" href="{% url 'supervision:student_internships' %}">My internships</a>
+                    {% elif request.user.role == "company" %}
+                    <a class="nav-link" href="{% url 'companies:offer_list' %}">Manage offers</a>
+                    <a class="nav-link" href="{% url 'companies:application_list' %}">Applicants</a>
+                    {% elif request.user.role == "teacher" %}
+                    <a class="nav-link" href="{% url 'supervision:assigned_students' %}">My students</a>
+                    {% elif request.user.role == "admin" and request.user.is_staff %}
+                    <a class="nav-link" href="{% url 'core:admin_dashboard' %}">Administration</a>
+                    {% endif %}
                     <a class="nav-link" href="{% url 'notifications:list' %}">
                         <i class="bi bi-bell me-1"></i>Notifications
                         {% if notification_unread_count %}<span class="badge rounded-pill text-bg-danger">{{ notification_unread_count }}</span>{% endif %}

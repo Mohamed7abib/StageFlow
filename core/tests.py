@@ -20,6 +20,8 @@ class HomePageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "StageFlow")
         self.assertContains(response, "Internship and PFE Management")
+        self.assertContains(response, reverse("accounts:student_register"))
+        self.assertContains(response, reverse("accounts:company_register"))
 
 
 class AdminDashboardTests(TestCase):

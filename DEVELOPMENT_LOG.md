@@ -249,3 +249,33 @@
 
 **Next phase**
 - Phase 11 — User Interface and Experience.
+
+## Phase 11 — User Interface and Experience
+
+**Status:** Complete
+
+**Implemented**
+- Replaced the development-placeholder landing page with a responsive public
+  introduction and clear student/company registration paths.
+- Added role-aware responsive navigation with dashboard, workflow, notification,
+  account, and secure POST logout links.
+- Refined shared typography, cards, tables, form controls, focus states,
+  buttons, and mobile layouts.
+- Corrected global form sizing so checkbox and radio controls retain usable
+  dimensions and added reduced-motion support.
+- Preserved existing workflow-specific forms, validation messages, empty states,
+  and responsive table wrappers.
+
+**Validation**
+- Full suite: 64 tests passed.
+- Django system check: no issues.
+- Migration drift check: no changes detected.
+- `git diff --check`: passed.
+- Public landing-page registration routes and role-page navigation render in
+  the test client.
+
+**Commit**
+- Commit and remote synchronization will be recorded after verification.
+
+**Next phase**
+- Phase 12 — Full Quality Assurance and Security Review.
