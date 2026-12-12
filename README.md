@@ -1,0 +1,100 @@
+# StageFlow
+
+StageFlow is a Django-based internship and final-year-project management
+information system for universities, students, companies, teachers, and
+administrators.
+
+## Technology
+
+- Python 3.12
+- Django 5.2 LTS
+- Django ORM and Django authentication
+- SQLite for local development
+- PostgreSQL for production
+- Django templates
+- Bootstrap 5 and Bootstrap Icons
+- Chart.js for later analytics dashboards
+- python-dotenv for environment variables
+
+## Django Applications
+
+| Application | Purpose |
+|---|---|
+| `accounts` | Custom user model, role support, authentication setup |
+| `students` | Student profile, CV, academic information, and student dashboard |
+| `companies` | Company profile, verification, and company dashboard |
+| `internships` | Departments and internship offer management/search |
+| `applications` | Applications, documents, status workflow |
+| `supervision` | Assignments, reports, feedback, and evaluations |
+| `notifications` | Internal notifications and read state |
+| `core` | Shared templates, activity records, utilities, and public entry views |
+
+## Requirements
+
+- Python 3.12 recommended
+- Git
+- Optional PostgreSQL 14 or newer for production
+
+## Installation
+
+```bat
+cd C:\path\to\stageflow
+py -3.12 -m venv .venv312
+.venv312\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+copy .env.example .env
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Open <http://127.0.0.1:8000/> and the Django administration interface at
+<http://127.0.0.1:8000/admin/>.
+
+## Environment Configuration
+
+Local defaults use SQLite. Copy `.env.example` to `.env`, then configure:
+
+- `DJANGO_SECRET_KEY`
+- `DJANGO_DEBUG`
+- `DJANGO_ALLOWED_HOSTS`
+- `SQLITE_NAME`
+- PostgreSQL variables if `DB_ENGINE=django.db.backends.postgresql`
+
+Never commit `.env`, database credentials, private uploads, or local databases.
+
+## PostgreSQL
+
+Set `DB_ENGINE=django.db.backends.postgresql` and provide `DB_NAME`, `DB_USER`,
+`DB_PASSWORD`, `DB_HOST`, and `DB_PORT`. Install PostgreSQL and create a database
+and role before running migrations.
+
+## Validation
+
+```bat
+python manage.py makemigrations --check --dry-run
+python manage.py check
+python manage.py test
+python manage.py migrate
+```
+
+## Documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Database design](docs/database-design.md)
+- [UML diagrams](docs/uml/)
+- [Development log](DEVELOPMENT_LOG.md)
+
+## Screenshots
+
+Screenshots will be added after the role dashboards and complete UI are implemented.
+
+## Future Improvements
+
+- Private object storage for uploaded documents
+- Email delivery integration
+- Advanced reporting and export
+- Redis-backed cache and notification delivery
+- Docker deployment

@@ -1,0 +1,22 @@
+:root {
+    --stageflow-primary: #3155b7;
+    --stageflow-primary-dark: #243d86;
+    --stageflow-surface: #f6f8fc;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--stageflow-surface);
+    color: #1f2937;
+}
+
+.btn-primary {
+    background: var(--stageflow-primary);
+    border-color: var(--stageflow-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--stageflow-primary-dark);
+    border-color: var(--stageflow-primary-dark);
+}

@@ -6,6 +6,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv312/
 venv/
 env/
 
@@ -14,6 +15,7 @@ env/
 db.sqlite3
 media/
 staticfiles/
+*.log
 
 # Environment and secrets
 .env
