@@ -64,6 +64,7 @@ Authorization must be enforced at the view/query level:
 - Company application views filter by `offer__company__user=request.user`.
 - Teacher views filter assignments by `teacher__user=request.user`.
 - Student views filter by `student__user=request.user`.
+- Notification history and read-state actions filter by `recipient=request.user`.
 - File download views recheck authorization before opening private storage.
 - Administrators receive explicit elevated permissions.
 
@@ -97,6 +98,8 @@ Transactions use `select_for_update()` where concurrent writes can make the
 result unsafe. Database constraints provide the final integrity boundary.
 Supervision assignments are managed through Django admin and are protected by
 a unique internship/teacher database constraint.
+Notification read-state changes use recipient-scoped POST actions; the global
+unread badge is derived from the current user's notification records.
 
 ## 7. Separation of Concerns
 

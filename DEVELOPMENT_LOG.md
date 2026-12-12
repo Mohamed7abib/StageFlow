@@ -188,3 +188,30 @@
 
 **Next phase**
 - Phase 9 — Notifications Module.
+
+## Phase 9 — Notifications Module
+
+**Status:** Complete
+
+**Implemented**
+- Added an authenticated, paginated notification history and global unread badge.
+- Added recipient-scoped read/unread actions and mark-all-read using CSRF-
+  protected POST requests.
+- Retained notification triggers for applications, status changes, internship
+  reports, and evaluations.
+- Added a responsive authenticated navigation bar linking to notifications,
+  account settings, and POST-based logout.
+
+**Validation**
+- Full suite: 58 tests passed.
+- Django system check: no issues.
+- Migration drift check: no changes detected.
+- `git diff --check`: passed.
+- Notification history privacy, unread counts, read-state ownership, pagination,
+  and HTML escaping are covered by tests.
+
+**Commit**
+- Commit and remote synchronization will be recorded after verification.
+
+**Next phase**
+- Phase 10 — Administration Dashboard and Management.

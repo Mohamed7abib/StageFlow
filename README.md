@@ -123,6 +123,14 @@ Students can view their assigned supervisors and evaluations, submit reports,
 and download their own report files. Report PDFs are validated and are never
 served directly from public media URLs.
 
+## Notifications
+
+Authenticated users have a paginated notification history with unread counts,
+individual read/unread controls, and a mark-all-read action. Every query and
+state change is scoped to the signed-in recipient and state changes require
+CSRF-protected POST requests. Application, report, and evaluation workflows
+create in-app notifications for the relevant student, company, or supervisor.
+
 ## Documentation
 
 - [Requirements](docs/requirements.md)

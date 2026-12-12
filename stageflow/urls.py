@@ -23,6 +23,7 @@ urlpatterns = [
     path('students/', include('students.urls')),
     path('companies/', include('companies.urls')),
     path('application-files/', include('applications.urls')),
+    path('notifications/', include('notifications.urls')),
     path('supervision/', include('supervision.urls')),
     path('', include('core.urls')),
 ]
