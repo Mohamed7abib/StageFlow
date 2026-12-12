@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.password_validation import validate_password
+from django.db import transaction
 
 from companies.models import CompanyProfile
 from .models import User
@@ -26,6 +27,11 @@ class BaseRegistrationForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ("first_name", "last_name", "email")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.setdefault("class", "form-control")
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
@@ -70,6 +76,7 @@ class CompanyRegistrationForm(BaseRegistrationForm):
     location = forms.CharField(max_length=150)
     website = forms.URLField(required=False)
 
+    @transaction.atomic
     def save(self, commit=True):
         user = super().save(commit=False)
         user.role = User.Role.COMPANY

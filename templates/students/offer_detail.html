@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ offer.title }} - StageFlow{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <a class="small text-decoration-none" href="{% url 'students:offer_list' %}"><i class="bi bi-arrow-left me-1"></i>All opportunities</a>
+        <article class="card border-0 shadow-sm mt-3">
+            <div class="card-body p-4 p-md-5">
+                <span class="badge text-bg-light mb-3">{{ offer.get_internship_type_display }}</span>
+                <h1 class="h2">{{ offer.title }}</h1>
+                <p class="lead text-secondary">{{ offer.company.name }}</p>
+                <div class="row g-3 my-4">
+                    <div class="col-sm-6"><div class="small text-secondary">Location</div><div>{{ offer.location }}</div></div>
+                    <div class="col-sm-6"><div class="small text-secondary">Domain</div><div>{{ offer.domain }}</div></div>
+                    <div class="col-sm-6"><div class="small text-secondary">Application deadline</div><div>{{ offer.application_deadline|date:"F j, Y" }}</div></div>
+                    <div class="col-sm-6"><div class="small text-secondary">Available positions</div><div>{{ offer.available_positions }}</div></div>
+                    {% if offer.start_date %}<div class="col-sm-6"><div class="small text-secondary">Start date</div><div>{{ offer.start_date|date:"F j, Y" }}</div></div>{% endif %}
+                    {% if offer.end_date %}<div class="col-sm-6"><div class="small text-secondary">End date</div><div>{{ offer.end_date|date:"F j, Y" }}</div></div>{% endif %}
+                </div>
+                <h2 class="h5 mt-4">About this opportunity</h2>
+                <div class="offer-copy">{{ offer.description|linebreaks }}</div>
+                {% if offer.requirements %}
+                <h2 class="h5 mt-4">Requirements</h2>
+                <div class="offer-copy">{{ offer.requirements|linebreaks }}</div>
+                {% endif %}
+                <hr class="my-4">
+                {% if already_applied %}
+                <div class="alert alert-info mb-0">You have already submitted an application for this offer. <a href="{% url 'students:application_history' %}">View application history</a>.</div>
+                {% else %}
+                <form method="post" action="{% url 'students:apply' offer.pk %}">
+                    {% csrf_token %}
+                    <label class="form-label" for="id_cover_message">Application message</label>
+                    <textarea class="form-control" name="cover_message" id="id_cover_message" rows="5" placeholder="Introduce yourself and explain your interest."></textarea>
+                    {% if form and form.cover_message.errors %}<div class="text-danger small mt-1">{{ form.cover_message.errors|join:" " }}</div>{% endif %}
+                    <button class="btn btn-primary mt-3" type="submit"><i class="bi bi-send me-1"></i>Submit application</button>
+                </form>
+                {% endif %}
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}

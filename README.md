@@ -89,6 +89,14 @@ python manage.py migrate
 - Password changes use Django's `PasswordChangeView`; password reset uses Django's
   signed, tokenized reset views and email templates.
 
+## Student Module
+
+Students can edit their own academic profile and skills, upload or replace a
+PDF CV (maximum 5 MB), and download it through an authenticated view. Public
+media serving is intentionally disabled for private CV files. Students can
+search verified, active, unexpired offers, inspect details, apply once, view
+their own application history, and withdraw pending or under-review applications.
+
 ## Documentation
 
 - [Requirements](docs/requirements.md)

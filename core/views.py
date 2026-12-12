@@ -1,8 +1,11 @@
 from django.contrib.auth.decorators import login_required
-from django.http import Http404
+from django.db.models import Count, Q
 from django.shortcuts import redirect, render
+from django.utils import timezone
 
 from accounts.views import RoleRequiredMixin
+from applications.models import InternshipApplication
+from internships.models import InternshipOffer
 
 
 def home(request):
@@ -26,7 +29,43 @@ class StudentDashboardView(RoleRequiredMixin):
     allowed_roles = ("student",)
 
     def get(self, request):
-        return render(request, "core/student_dashboard.html")
+        profile = getattr(request.user, "student_profile", None)
+        applications = (
+            InternshipApplication.objects.filter(student=profile)
+            if profile
+            else InternshipApplication.objects.none()
+        )
+        counts = applications.aggregate(
+            total=Count("id"),
+            pending=Count("id", filter=Q(status=InternshipApplication.Status.PENDING)),
+            under_review=Count(
+                "id",
+                filter=Q(status=InternshipApplication.Status.UNDER_REVIEW),
+            ),
+            accepted=Count("id", filter=Q(status=InternshipApplication.Status.ACCEPTED)),
+            rejected=Count("id", filter=Q(status=InternshipApplication.Status.REJECTED)),
+        )
+        recommended_offers = InternshipOffer.objects.filter(
+            is_active=True,
+            application_deadline__gte=timezone.localdate(),
+            company__verification_status="verified",
+        ).select_related("company")
+        if profile:
+            recommended_offers = recommended_offers.exclude(applications__student=profile)
+        recommended_offers = recommended_offers[:3]
+        return render(
+            request,
+            "core/student_dashboard.html",
+            {
+                "profile": profile,
+                "application_counts": counts,
+                "recent_applications": applications.select_related(
+                    "offer",
+                    "offer__company",
+                )[:5],
+                "recommended_offers": recommended_offers,
+            },
+        )
 
 
 class CompanyDashboardView(RoleRequiredMixin):
