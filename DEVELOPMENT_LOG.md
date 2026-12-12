@@ -341,3 +341,8 @@
 
 Production database, SMTP, reverse-proxy, and media-storage connectivity still
 requires verification in the deployment environment.
+
+**Commit**
+- `db9c459c8b5ceae7c4b62f67517e54937a3fa489` —
+  `feat: add production deployment configuration and docs`; push verified to
+  `origin/main`.
