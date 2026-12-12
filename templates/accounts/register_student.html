@@ -1,0 +1,21 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Student registration - StageFlow{% endblock %}
+
+{% block auth_content %}
+<h1 class="h3 mb-2">Student registration</h1>
+<p class="text-secondary mb-4">Create an account to discover and apply for internships.</p>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="mb-3">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:" " }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <button class="btn btn-primary w-100 py-2" type="submit">Create student account</button>
+</form>
+<p class="small mt-4 mb-0">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+{% endblock %}

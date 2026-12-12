@@ -1,0 +1,30 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Sign in - StageFlow{% endblock %}
+
+{% block auth_content %}
+<h1 class="h3 mb-2">Welcome back</h1>
+<p class="text-secondary mb-4">Sign in to your StageFlow account.</p>
+{% if form.non_field_errors %}
+<div class="alert alert-danger">{{ form.non_field_errors }}</div>
+{% endif %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="mb-3">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:" " }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <button class="btn btn-primary w-100 py-2" type="submit">Sign in</button>
+</form>
+<div class="d-flex justify-content-between mt-4 small">
+    <a href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+    <span>
+        <a href="{% url 'accounts:student_register' %}">Student</a>
+        <span class="text-secondary">/</span>
+        <a href="{% url 'accounts:company_register' %}">Company</a>
+    </span>
+</div>
+{% endblock %}

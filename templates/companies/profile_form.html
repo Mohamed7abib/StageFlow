@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Company profile - StageFlow{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-start mb-4">
+                    <h1 class="h3 mb-2">Company profile</h1>
+                    {% if profile %}
+                    <span class="badge text-bg-{% if profile.is_verified %}success{% elif profile.verification_status == 'rejected' %}danger{% else %}warning{% endif %}">
+                        {{ profile.get_verification_status_display }}
+                    </span>
+                    {% endif %}
+                </div>
+                {% if profile and not profile.is_verified %}
+                <div class="alert alert-warning">
+                    This company is not verified yet. Internship publishing will remain unavailable until administrator approval.
+                </div>
+                {% endif %}
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:" " }}</div>{% endif %}
+                    </div>
+                    {% endfor %}
+                    <button class="btn btn-primary" type="submit">Save company profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

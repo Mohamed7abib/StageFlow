@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block layout %}
+<main class="auth-shell">
+    <div class="container">
+        <div class="row min-vh-100 align-items-center justify-content-center py-4">
+            <div class="col-sm-10 col-md-8 col-lg-5 col-xl-4">
+                <div class="card border-0 shadow-lg auth-card">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="mb-4">
+                            <a href="{% url 'core:home' %}" class="text-decoration-none fw-bold fs-4 text-primary">
+                                <i class="bi bi-mortarboard-fill me-2"></i>StageFlow
+                            </a>
+                        </div>
+                        {% block auth_content %}{% endblock %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -79,6 +79,16 @@ python manage.py test
 python manage.py migrate
 ```
 
+## Authentication and Roles
+
+- Student and company accounts register through public pages.
+- Public registration ignores a submitted role and assigns only Student or Company.
+- Company accounts start with `pending` verification and require administrator approval.
+- Teacher accounts are created and authorized by administrators through Django admin.
+- Each dashboard and profile view checks the server-side role.
+- Password changes use Django's `PasswordChangeView`; password reset uses Django's
+  signed, tokenized reset views and email templates.
+
 ## Documentation
 
 - [Requirements](docs/requirements.md)

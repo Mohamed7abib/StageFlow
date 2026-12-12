@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Teacher dashboard - StageFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h1 class="h3 mb-1">Teacher dashboard</h1><p class="text-secondary mb-0">{{ request.user.email }}</p></div>
+    <a class="btn btn-outline-primary" href="{% url 'accounts:account_settings' %}">Account settings</a>
+</div>
+<div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Teacher profile</h2><a class="btn btn-primary" href="{% url 'supervision:profile_edit' %}">Manage profile</a></div></div>
+{% endblock %}

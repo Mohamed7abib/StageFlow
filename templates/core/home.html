@@ -11,7 +11,12 @@
             The StageFlow Django foundation is initialized and ready for the
             student, company, teacher, supervision, notification, and administration modules.
         </p>
-        <a class="btn btn-primary" href="/admin/">Open Django administration</a>
+        <a class="btn btn-primary me-2" href="{% url 'accounts:login' %}">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign in
+        </a>
+        <a class="btn btn-outline-primary" href="{% url 'accounts:student_register' %}">
+            Create student account
+        </a>
     </div>
 </div>
 {% endblock %}

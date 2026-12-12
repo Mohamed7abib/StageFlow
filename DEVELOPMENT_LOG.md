@@ -56,6 +56,27 @@
 **Next phase**
 - Authentication and accounts implementation.
 
+## Phase 4 — Authentication and Accounts
+
+**Status:** Complete
+
+**Implemented**
+- Public student and company registration.
+- Email-based login and logout.
+- Role-based dashboard redirection.
+- Student, company, and teacher profile create/edit views.
+- Account details and password change views.
+- Django password reset workflow.
+- Server-side role authorization and cross-role view rejection.
+- Administrator activation/deactivation actions.
+- Pending company verification state.
+- PDF CV validation for student uploads.
+
+**Validation**
+- Full Django test suite passed.
+- Registration, login, logout, role redirection, profile management,
+  inactive accounts, password reset, and unauthorized role access are covered.
+
 ## Phase 2 — Software Design
 
 **Status:** Complete

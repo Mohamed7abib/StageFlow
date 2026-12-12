@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Administrator dashboard - StageFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h1 class="h3 mb-1">Administrator dashboard</h1><p class="text-secondary mb-0">{{ request.user.email }}</p></div>
+    <a class="btn btn-primary" href="/admin/">Open administration</a>
+</div>
+<div class="row g-3">
+    <div class="col-md-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h6">User management</h2><p class="text-secondary mb-0">Create teacher accounts, activate users, and deactivate accounts.</p></div></div></div>
+    <div class="col-md-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h6">Company verification</h2><p class="text-secondary mb-0">Approve or reject company verification requests.</p></div></div></div>
+</div>
+{% endblock %}
