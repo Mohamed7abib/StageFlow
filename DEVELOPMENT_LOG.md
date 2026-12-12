@@ -149,7 +149,8 @@
   allowed status changes, and acceptance capacity are covered.
 
 **Commit**
-- Pending final Git operation.
+- `750e3c0cdfcd60e3f72eab7c34dc93eadfc044ef` —
+  `feat: implement internship application workflow`; push verified to `origin/main`.
 
 **Next phase**
 - Phase 8 — Teacher and Supervision Module.
