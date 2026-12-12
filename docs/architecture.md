@@ -90,12 +90,13 @@ The application creates database transactions around:
 - accepted position capacity updates;
 - withdrawal operations;
 - company verification decisions;
-- supervision assignments;
 - report approval decisions;
 - notification creation paired with state changes.
 
 Transactions use `select_for_update()` where concurrent writes can make the
 result unsafe. Database constraints provide the final integrity boundary.
+Supervision assignments are managed through Django admin and are protected by
+a unique internship/teacher database constraint.
 
 ## 7. Separation of Concerns
 

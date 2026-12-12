@@ -70,17 +70,21 @@ private file, document type, and upload timestamp.
 ### Supervision domain
 
 `Internship` connects an accepted application and student to the internship
-period and progress state.
+period, lifecycle state, and 0–100 progress value.
 
-`SupervisionAssignment` assigns a teacher to a student/internship. A unique
-constraint prevents the same teacher from being assigned twice to the same
-internship. It stores assignment status and timestamps.
+`SupervisionAssignment` assigns a teacher to a student/internship. A unique constraint prevents the same teacher from being assigned twice to the
+same internship. It stores assignment status, notes, and timestamps.
 
 `InternshipReport` belongs to an internship, stores title, private report file,
 optional textual summary, status, feedback, and review timestamp.
+Report uploads use the shared PDF signature, MIME, extension, and 5 MB
+validation and are accessible only to the report's student and active assigned
+teachers.
 
 `Evaluation` belongs to an internship and records a structured score,
 strengths, improvements, comments, evaluator, and completion timestamp.
+Each teacher can create at most one evaluation per internship; scores are
+validated between 0 and 100.
 
 ### Notification and audit domains
 
@@ -139,6 +143,8 @@ erDiagram
 - Foreign keys use `PROTECT` for parent records that must remain auditable and
   `CASCADE` for child records owned by a parent.
 - `UniqueConstraint(student, offer)` prevents duplicate applications.
+- `UniqueConstraint(internship, teacher)` prevents duplicate supervision assignments.
+- `UniqueConstraint(internship, evaluator)` prevents duplicate teacher evaluations.
 - `CheckConstraint` values such as positive positions and accepted-not-exceeding
   positions may be added where supported.
 - `db_index=True` or composite indexes improve search and dashboard queries.

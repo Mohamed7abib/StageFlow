@@ -6,6 +6,7 @@ from django.utils import timezone
 from accounts.views import RoleRequiredMixin
 from applications.models import InternshipApplication
 from internships.models import InternshipOffer
+from supervision.models import Evaluation, Internship, InternshipReport, SupervisionAssignment
 
 
 def home(request):
@@ -53,6 +54,13 @@ class StudentDashboardView(RoleRequiredMixin):
         if profile:
             recommended_offers = recommended_offers.exclude(applications__student=profile)
         recommended_offers = recommended_offers[:3]
+        internships = (
+            Internship.objects.filter(application__student=profile)
+            .select_related("application__offer")
+            .prefetch_related("supervision_assignments__teacher__user")
+            if profile
+            else Internship.objects.none()
+        )
         return render(
             request,
             "core/student_dashboard.html",
@@ -64,6 +72,7 @@ class StudentDashboardView(RoleRequiredMixin):
                     "offer__company",
                 )[:5],
                 "recommended_offers": recommended_offers,
+                "internships": internships[:3],
             },
         )
 
@@ -118,10 +127,42 @@ class TeacherDashboardView(RoleRequiredMixin):
 
     def get(self, request):
         profile = getattr(request.user, "teacher_profile", None)
+        assignments = (
+            SupervisionAssignment.objects.filter(
+                teacher=profile,
+                is_active=True,
+            )
+            if profile
+            else SupervisionAssignment.objects.none()
+        )
+        report_query = InternshipReport.objects.filter(
+            internship__supervision_assignments__teacher=profile,
+            internship__supervision_assignments__is_active=True,
+        ) if profile else InternshipReport.objects.none()
+        evaluation_query = Evaluation.objects.filter(evaluator=profile) if profile else Evaluation.objects.none()
+        teacher_stats = {
+            "assigned_students": assignments.values(
+                "internship__application__student_id",
+            ).distinct().count(),
+            "active_internships": assignments.filter(
+                internship__status=Internship.Status.ACTIVE,
+            ).values("internship_id").distinct().count(),
+            "reports_awaiting_review": report_query.filter(
+                status=InternshipReport.Status.PENDING,
+            ).distinct().count(),
+            "completed_evaluations": evaluation_query.count(),
+        }
         return render(
             request,
             "core/teacher_dashboard.html",
-            {"profile": profile},
+            {
+                "profile": profile,
+                "teacher_stats": teacher_stats,
+                "recent_reports": report_query.select_related(
+                    "internship__application__student__user",
+                    "internship__application__offer",
+                ).distinct()[:5],
+            },
         )
 
 

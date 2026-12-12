@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Assigned students - StageFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">Assigned students</h1><p class="text-secondary mb-0">Students and internships assigned to you.</p></div><a class="btn btn-outline-primary" href="{% url 'core:teacher_dashboard' %}">Dashboard</a></div>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0">
+    <thead class="table-light"><tr><th>Student</th><th>Internship</th><th>Company</th><th>Status</th><th></th></tr></thead>
+    <tbody>{% for assignment in assignments %}
+    <tr>
+        <td>{{ assignment.internship.application.student.user.get_full_name|default:assignment.internship.application.student.user.email }}</td>
+        <td>{{ assignment.internship.application.offer.title }}</td>
+        <td>{{ assignment.internship.application.offer.company.name }}</td>
+        <td>{{ assignment.internship.get_status_display }}</td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'supervision:student_detail' assignment.internship.application.student_id %}">View progress</a></td>
+    </tr>
+    {% empty %}<tr><td colspan="5"><div class="text-center text-secondary py-5"><i class="bi bi-people fs-1"></i><h2 class="h5 mt-3">No students assigned</h2><p class="mb-0">Administrators assign students through Django administration.</p></div></td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

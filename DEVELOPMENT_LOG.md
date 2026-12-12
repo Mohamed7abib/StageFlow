@@ -154,3 +154,36 @@
 
 **Next phase**
 - Phase 8 — Teacher and Supervision Module.
+
+## Phase 8 — Teacher and Supervision Module
+
+**Status:** Complete
+
+**Implemented**
+- Accepted applications now create related internship records in the same
+  application-status transaction.
+- Added internship progress, teacher assignments, private student reports, and
+  teacher evaluations with database uniqueness constraints.
+- Added administrator management for supervision assignments and internship
+  records through Django admin.
+- Students can review assigned supervisors and evaluations, submit validated
+  PDF reports, and download their own report files.
+- Assigned teachers can review reports, request corrections with feedback,
+  inspect student academic progress, and submit evaluations.
+- Added role- and assignment-scoped queries and notifications for report
+  submissions, report decisions, and evaluations.
+- Updated the student and teacher dashboards with supervision information.
+
+**Validation**
+- Full suite: 53 tests passed.
+- Django system check: no issues.
+- Migration drift check: no changes detected.
+- `git diff --check`: passed.
+- Tests cover acceptance-to-internship creation, report validation and review,
+  evaluation, notification delivery, and student/teacher authorization scopes.
+
+**Commit**
+- Commit and remote synchronization will be recorded after verification.
+
+**Next phase**
+- Phase 9 — Notifications Module.

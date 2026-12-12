@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Review internship report - StageFlow{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="card border-0 shadow-sm"><div class="card-body p-4 p-md-5">
+        <a class="small text-decoration-none" href="{% url 'supervision:assigned_students' %}"><i class="bi bi-arrow-left me-1"></i>Assigned students</a>
+        <h1 class="h3 mt-3">{{ report.title }}</h1>
+        <p class="text-secondary">{{ report.internship.application.student.user.get_full_name|default:report.internship.application.student.user.email }} · {{ report.internship.application.offer.title }}</p>
+        <p>{{ report.summary|default:"No report summary provided."|linebreaks }}</p>
+        <a class="btn btn-outline-primary mb-4" href="{% url 'supervision:report_download' report.pk %}"><i class="bi bi-download me-1"></i>Download PDF report</a>
+        <div class="alert alert-light">Current status: <strong>{{ report.get_status_display }}</strong>{% if report.feedback %}<div class="mt-2">{{ report.feedback }}</div>{% endif %}</div>
+        {% if report.status == "pending" %}
+        <form method="post" novalidate>{% csrf_token %}
+            <div class="mb-3"><label class="form-label" for="{{ form.status.id_for_label }}">Decision</label>{{ form.status }}</div>
+            <div class="mb-3"><label class="form-label" for="{{ form.feedback.id_for_label }}">Feedback</label>{{ form.feedback }}{% if form.feedback.errors %}<div class="text-danger small">{{ form.feedback.errors|join:" " }}</div>{% endif %}</div>
+            {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+            <button class="btn btn-primary" type="submit">Save review</button>
+        </form>
+        {% endif %}
+    </div></div>
+</div></div>
+{% endblock %}

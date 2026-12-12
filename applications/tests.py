@@ -11,6 +11,7 @@ from companies.models import CompanyProfile
 from internships.models import InternshipOffer
 from notifications.models import Notification
 from students.models import StudentProfile
+from supervision.models import Internship
 from .models import ApplicationDocument, InternshipApplication
 
 
@@ -118,6 +119,7 @@ class ApplicationWorkflowTests(TestCase):
         )
         self.application.refresh_from_db()
         self.assertEqual(self.application.status, InternshipApplication.Status.ACCEPTED)
+        self.assertTrue(Internship.objects.filter(application=self.application).exists())
 
         response = self.client.post(
             reverse("companies:application_status", args=(second_application.pk,)),

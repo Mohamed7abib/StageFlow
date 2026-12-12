@@ -113,6 +113,16 @@ transitions. Supporting PDFs and CVs are downloaded through authorization
 checks rather than public media links. Important submission and status events
 create internal notifications.
 
+## Teacher Supervision
+
+Administrators create teacher accounts and manage supervision assignments
+through Django administration. An accepted application creates an internship
+record. Assigned teachers can view their students' internship progress, review
+PDF reports, request corrections with feedback, and submit evaluations.
+Students can view their assigned supervisors and evaluations, submit reports,
+and download their own report files. Report PDFs are validated and are never
+served directly from public media URLs.
+
 ## Documentation
 
 - [Requirements](docs/requirements.md)

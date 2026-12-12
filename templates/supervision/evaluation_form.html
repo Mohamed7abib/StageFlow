@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Student evaluation - StageFlow{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="card border-0 shadow-sm"><div class="card-body p-4 p-md-5">
+        <h1 class="h3">Internship evaluation</h1>
+        <p class="text-secondary">{{ internship.application.student.user.get_full_name|default:internship.application.student.user.email }} · {{ internship.application.offer.title }}</p>
+        <form method="post" novalidate>{% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% if field.errors %}<div class="text-danger small">{{ field.errors|join:" " }}</div>{% endif %}</div>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">{% if evaluation %}Update{% else %}Save{% endif %} evaluation</button>
+        </form>
+    </div></div>
+</div></div>
+{% endblock %}

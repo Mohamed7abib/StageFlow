@@ -5,5 +5,28 @@
     <div><h1 class="h3 mb-1">Teacher dashboard</h1><p class="text-secondary mb-0">{{ request.user.email }}</p></div>
     <a class="btn btn-outline-primary" href="{% url 'accounts:account_settings' %}">Account settings</a>
 </div>
-<div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Teacher profile</h2><a class="btn btn-primary" href="{% url 'supervision:profile_edit' %}">Manage profile</a></div></div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Assigned students</div><div class="fs-3 fw-semibold">{{ teacher_stats.assigned_students|default:0 }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Active internships</div><div class="fs-3 fw-semibold">{{ teacher_stats.active_internships|default:0 }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Reports awaiting review</div><div class="fs-3 fw-semibold">{{ teacher_stats.reports_awaiting_review|default:0 }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Completed evaluations</div><div class="fs-3 fw-semibold">{{ teacher_stats.completed_evaluations|default:0 }}</div></div></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-4"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+        <h2 class="h5">Supervision</h2>
+        <p class="text-secondary">Open only students and internships assigned to you.</p>
+        <a class="btn btn-primary" href="{% url 'supervision:assigned_students' %}">View assigned students</a>
+        <a class="btn btn-outline-secondary mt-2" href="{% url 'supervision:profile_edit' %}">Manage teacher profile</a>
+    </div></div></div>
+    <div class="col-lg-8"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+        <h2 class="h5 mb-3">Recent reports</h2>
+        {% for report in recent_reports %}
+        <div class="d-flex justify-content-between align-items-center gap-3 border-top py-3">
+            <div><div class="fw-semibold">{{ report.title }}</div><div class="small text-secondary">{{ report.internship.application.student.user.get_full_name|default:report.internship.application.student.user.email }} · {{ report.submitted_at|date:"M j, Y" }}</div></div>
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'supervision:report_review' report.pk %}">Review</a>
+        </div>
+        {% empty %}
+        <div class="text-center text-secondary py-4"><i class="bi bi-file-earmark-text fs-2"></i><p class="mb-0 mt-2">No reports submitted for your assigned students.</p></div>
+        {% endfor %}
+    </div></div></div>
 {% endblock %}

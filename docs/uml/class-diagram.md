@@ -70,6 +70,7 @@ classDiagram
         +Date startDate
         +Date endDate
         +String status
+        +Integer progress
     }
 
     class SupervisionAssignment {
@@ -79,11 +80,12 @@ classDiagram
 
     class InternshipReport {
         +String title
+        +Text summary
         +File file
         +String status
         +String feedback
-        +approve()
-        +requestCorrections()
+        +DateTime submittedAt
+        +DateTime reviewedAt
     }
 
     class Evaluation {
@@ -91,6 +93,7 @@ classDiagram
         +Text strengths
         +Text improvements
         +Text comments
+        +DateTime completedAt
     }
 
     class Notification {

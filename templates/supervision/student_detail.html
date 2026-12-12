@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Student progress - StageFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">{{ student.user.get_full_name|default:student.user.email }}</h1><p class="text-secondary mb-0">{{ student.university }} · {{ student.specialization }}</p></div><a class="btn btn-outline-primary" href="{% url 'supervision:assigned_students' %}">Assigned students</a></div>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="small text-secondary">Department</div>{{ student.department|default:"Not provided" }}</div></div></div>
+    <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="small text-secondary">Academic year</div>{{ student.academic_year }}</div></div></div>
+    <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="small text-secondary">Skills</div>{{ student.skills|default:"Not provided" }}</div></div></div>
+</div>
+{% for assignment in assignments %}
+<div class="card border-0 shadow-sm mb-3"><div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between gap-3"><div><h2 class="h5">{{ assignment.internship.application.offer.title }}</h2><p class="text-secondary">{{ assignment.internship.application.offer.company.name }} · {{ assignment.internship.get_status_display }}</p></div><a class="btn btn-sm btn-primary align-self-start" href="{% url 'supervision:evaluation' assignment.internship.pk %}">Evaluate student</a></div>
+    <h3 class="h6">Reports</h3>
+    {% for report in assignment.internship.reports.all %}
+    <div class="d-flex justify-content-between align-items-center border-top py-2"><span>{{ report.title }} · {{ report.get_status_display }}</span><a class="btn btn-sm btn-outline-primary" href="{% url 'supervision:report_review' report.pk %}">Review</a></div>
+    {% empty %}<p class="small text-secondary">No reports submitted for this internship.</p>{% endfor %}
+</div></div>
+{% endfor %}
+{% endblock %}

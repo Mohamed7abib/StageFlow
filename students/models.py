@@ -7,20 +7,24 @@ from accounts.models import User
 from internships.models import Department
 
 
-def validate_pdf(file):
+def validate_pdf_upload(file, label):
     if os.path.splitext(file.name)[1].lower() != ".pdf":
-        raise ValidationError("The CV must be a PDF file.")
+        raise ValidationError(f"The {label} must be a PDF file.")
     if getattr(file, "size", 0) > 5 * 1024 * 1024:
-        raise ValidationError("The CV cannot exceed 5 MB.")
+        raise ValidationError(f"The {label} cannot exceed 5 MB.")
     content_type = getattr(file, "content_type", None)
     if content_type and content_type not in {"application/pdf", "application/x-pdf"}:
-        raise ValidationError("The CV must use the PDF file type.")
+        raise ValidationError(f"The {label} must use the PDF file type.")
     if hasattr(file, "seek"):
         file.seek(0)
         signature = file.read(5)
         file.seek(0)
         if signature != b"%PDF-":
-            raise ValidationError("The uploaded CV is not a valid PDF file.")
+            raise ValidationError(f"The uploaded {label} is not a valid PDF file.")
+
+
+def validate_pdf(file):
+    validate_pdf_upload(file, "CV")
 
 
 class StudentProfile(models.Model):

@@ -39,6 +39,8 @@
                 <a href="{% url 'students:offer_list' %}">Browse offers</a>
                 <span class="mx-2 text-secondary">·</span>
                 <a href="{% url 'students:application_history' %}">Application history</a>
+                <span class="mx-2 text-secondary">·</span>
+                <a href="{% url 'supervision:student_internships' %}">My internships</a>
             </div>
         </div>
     </div>
@@ -53,6 +55,24 @@
         </div>
     </div>
 </div>
+{% if internships %}
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">My internship supervision</h2>
+            <a class="small" href="{% url 'supervision:student_internships' %}">View all</a>
+        </div>
+        {% for internship in internships %}
+        <div class="border-top py-3">
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+                <div><div class="fw-semibold">{{ internship.application.offer.title }}</div><div class="small text-secondary">{{ internship.application.offer.company.name }} · {{ internship.get_status_display }}</div></div>
+                <div class="small text-secondary">{% for assignment in internship.supervision_assignments.all %}{{ assignment.teacher.user.get_full_name|default:assignment.teacher.user.email }}{% if not forloop.last %}, {% endif %}{% empty %}Supervisor not assigned{% endfor %}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
 <div class="row g-4 mt-2">
     <div class="col-lg-7">
         <div class="card border-0 shadow-sm h-100">

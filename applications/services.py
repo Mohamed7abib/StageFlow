@@ -110,6 +110,16 @@ def transition_application(*, application_id, actor, new_status):
 
         application.status = new_status
         application.save(update_fields=("status", "updated_at"))
+        if new_status == InternshipApplication.Status.ACCEPTED:
+            from supervision.models import Internship
+
+            Internship.objects.get_or_create(
+                application=application,
+                defaults={
+                    "start_date": application.offer.start_date,
+                    "end_date": application.offer.end_date,
+                },
+            )
         create_notification(
             recipient=recipient,
             title=title,
