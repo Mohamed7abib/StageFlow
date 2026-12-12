@@ -211,7 +211,8 @@
   and HTML escaping are covered by tests.
 
 **Commit**
-- Commit and remote synchronization will be recorded after verification.
+- `cba86e41e1d1c2b0243bbe8c753053a67e8db74a` —
+  `feat: add recipient-scoped notifications center`; push verified to `origin/main`.
 
 **Next phase**
 - Phase 10 — Administration Dashboard and Management.
