@@ -2,6 +2,7 @@ from datetime import timedelta
 from tempfile import TemporaryDirectory
 
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -13,6 +14,7 @@ from notifications.models import Notification
 from students.models import StudentProfile
 from supervision.models import Internship
 from .models import ApplicationDocument, InternshipApplication
+from .services import transition_application
 
 
 class ApplicationWorkflowTests(TestCase):
@@ -148,6 +150,26 @@ class ApplicationWorkflowTests(TestCase):
         )
         self.application.refresh_from_db()
         self.assertEqual(self.application.status, InternshipApplication.Status.REJECTED)
+
+    def test_admin_cannot_reject_accepted_application_and_orphan_internship(self):
+        admin = get_user_model().objects.create_superuser(
+            email="workflow-admin@test.local",
+            password=self.password,
+        )
+        transition_application(
+            application_id=self.application.pk,
+            actor=self.company_user,
+            new_status=InternshipApplication.Status.ACCEPTED,
+        )
+        with self.assertRaises(ValidationError):
+            transition_application(
+                application_id=self.application.pk,
+                actor=admin,
+                new_status=InternshipApplication.Status.REJECTED,
+            )
+        self.application.refresh_from_db()
+        self.assertEqual(self.application.status, InternshipApplication.Status.ACCEPTED)
+        self.assertTrue(Internship.objects.filter(application=self.application).exists())
 
     def test_supporting_pdf_is_private_and_accessible_to_student_and_offer_owner(self):
         self.application.delete()

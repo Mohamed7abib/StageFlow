@@ -1,5 +1,5 @@
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 from .models import Notification
@@ -98,3 +98,21 @@ class NotificationCenterTests(TestCase):
         self.assertTrue(self.notification.is_read)
         self.assertTrue(user_unread.is_read)
         self.assertFalse(self.other_notification.is_read)
+
+    def test_notification_state_changes_enforce_csrf(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.user)
+        read_url = reverse("notifications:mark_read", args=(self.notification.pk,))
+        self.assertEqual(client.post(read_url).status_code, 403)
+        self.notification.refresh_from_db()
+        self.assertFalse(self.notification.is_read)
+
+        client.get(reverse("notifications:list"))
+        csrf_token = client.cookies["csrftoken"].value
+        response = client.post(
+            read_url,
+            HTTP_X_CSRFTOKEN=csrf_token,
+        )
+        self.assertEqual(response.status_code, 302)
+        self.notification.refresh_from_db()
+        self.assertTrue(self.notification.is_read)

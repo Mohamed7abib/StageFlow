@@ -63,6 +63,12 @@ Local defaults use SQLite. Copy `.env.example` to `.env`, then configure:
 - PostgreSQL variables if `DB_ENGINE=django.db.backends.postgresql`
 
 Never commit `.env`, database credentials, private uploads, or local databases.
+In production, `DJANGO_DEBUG` defaults to false and true is rejected. Startup
+requires a secret key of at least 50 characters, an explicit
+`DJANGO_ALLOWED_HOSTS` list, and a non-console `EMAIL_BACKEND` so password
+reset links are not written to server logs. Production security checks enable
+HTTPS redirects, secure session/CSRF cookies, HSTS, content-type sniffing
+protection, and frame restrictions.
 
 ## PostgreSQL
 

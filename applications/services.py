@@ -92,8 +92,18 @@ def transition_application(*, application_id, actor, new_status):
             title = "Application status updated"
             message = f"Your application for {application.offer.title} is now {application.get_status_display().lower()}."
         elif actor.is_staff and actor.is_superuser:
-            if new_status == current_status:
-                raise ValidationError("The application already has this status.")
+            admin_transitions = {
+                InternshipApplication.Status.PENDING: {
+                    InternshipApplication.Status.ACCEPTED,
+                    InternshipApplication.Status.REJECTED,
+                },
+                InternshipApplication.Status.UNDER_REVIEW: {
+                    InternshipApplication.Status.ACCEPTED,
+                    InternshipApplication.Status.REJECTED,
+                },
+            }
+            if new_status not in admin_transitions.get(current_status, set()):
+                raise ValidationError("This application status transition is not permitted.")
             recipient = application.student.user
             title = "Application status updated"
             message = f"An administrator updated your application for {application.offer.title}."

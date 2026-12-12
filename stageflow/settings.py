@@ -6,18 +6,31 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
+DJANGO_ENV = os.getenv("DJANGO_ENV", "development").lower()
+
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 if not SECRET_KEY:
-    if os.getenv("DJANGO_ENV", "development").lower() == "production":
+    if DJANGO_ENV == "production":
         raise RuntimeError("DJANGO_SECRET_KEY is required in production.")
     SECRET_KEY = "django-insecure-local-development-key-change-before-deployment"
+if DJANGO_ENV == "production" and len(SECRET_KEY) < 50:
+    raise RuntimeError("DJANGO_SECRET_KEY must contain at least 50 characters in production.")
 
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() in {"1", "true", "yes"}
+DEBUG = os.getenv(
+    "DJANGO_DEBUG",
+    "False" if DJANGO_ENV == "production" else "True",
+).lower() in {"1", "true", "yes"}
+if DJANGO_ENV == "production" and DEBUG:
+    raise RuntimeError("DJANGO_DEBUG must be False in production.")
+
+allowed_hosts_setting = os.getenv("DJANGO_ALLOWED_HOSTS")
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+    for host in (allowed_hosts_setting or "127.0.0.1,localhost").split(",")
     if host.strip()
 ]
+if DJANGO_ENV == "production" and not ALLOWED_HOSTS:
+    raise RuntimeError("DJANGO_ALLOWED_HOSTS must be configured in production.")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -115,11 +128,16 @@ EMAIL_BACKEND = os.getenv(
     "EMAIL_BACKEND",
     "django.core.mail.backends.console.EmailBackend",
 )
+if (
+    DJANGO_ENV == "production"
+    and EMAIL_BACKEND == "django.core.mail.backends.console.EmailBackend"
+):
+    raise RuntimeError("Configure a non-console EMAIL_BACKEND in production.")
 
 FILE_UPLOAD_MAX_MEMORY_SIZE = int(os.getenv("FILE_UPLOAD_MAX_MEMORY_SIZE", str(5 * 1024 * 1024)))
 DATA_UPLOAD_MAX_MEMORY_SIZE = int(os.getenv("DATA_UPLOAD_MAX_MEMORY_SIZE", str(10 * 1024 * 1024)))
 
-if os.getenv("DJANGO_ENV", "development").lower() == "production":
+if DJANGO_ENV == "production":
     SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "True").lower() in {"1", "true", "yes"}
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
