@@ -15,6 +15,7 @@ administrators.
 - Bootstrap 5 and Bootstrap Icons
 - Chart.js for later analytics dashboards
 - python-dotenv for environment variables
+- Waitress WSGI server for deployment
 
 ## Django Applications
 
@@ -33,7 +34,7 @@ administrators.
 
 - Python 3.12 recommended
 - Git
-- Optional PostgreSQL 14 or newer for production
+- PostgreSQL 14 or newer for production
 
 ## Installation
 
@@ -64,17 +65,19 @@ Local defaults use SQLite. Copy `.env.example` to `.env`, then configure:
 
 Never commit `.env`, database credentials, private uploads, or local databases.
 In production, `DJANGO_DEBUG` defaults to false and true is rejected. Startup
-requires a secret key of at least 50 characters, an explicit
-`DJANGO_ALLOWED_HOSTS` list, and a non-console `EMAIL_BACKEND` so password
-reset links are not written to server logs. Production security checks enable
-HTTPS redirects, secure session/CSRF cookies, HSTS, content-type sniffing
-protection, and frame restrictions.
+requires PostgreSQL credentials, a secret key of at least 50 characters, an
+explicit `DJANGO_ALLOWED_HOSTS` list, and a non-console `EMAIL_BACKEND` so
+password reset links are not written to server logs. SMTP additionally needs
+`EMAIL_HOST` and `DEFAULT_FROM_EMAIL`. Production security settings enable HTTPS
+redirects, secure session/CSRF cookies, HSTS, content-type sniffing protection,
+and frame restrictions.
 
 ## PostgreSQL
 
 Set `DB_ENGINE=django.db.backends.postgresql` and provide `DB_NAME`, `DB_USER`,
-`DB_PASSWORD`, `DB_HOST`, and `DB_PORT`. Install PostgreSQL and create a database
-and role before running migrations.
+`DB_PASSWORD`, `DB_HOST`, and `DB_PORT`. In production, also configure
+`DB_SSLMODE` according to the database provider. Install PostgreSQL and create
+a database and role before running migrations.
 
 ## Validation
 
@@ -83,6 +86,7 @@ python manage.py makemigrations --check --dry-run
 python manage.py check
 python manage.py test
 python manage.py migrate
+python manage.py check --deploy
 ```
 
 ## Authentication and Roles
@@ -153,17 +157,14 @@ in Django administration.
 - [Requirements](docs/requirements.md)
 - [Architecture](docs/architecture.md)
 - [Database design](docs/database-design.md)
+- [Deployment guide](docs/deployment.md)
 - [UML diagrams](docs/uml/)
 - [Development log](DEVELOPMENT_LOG.md)
-
-## Screenshots
-
-Screenshots will be added after the role dashboards and complete UI are implemented.
 
 ## Future Improvements
 
 - Private object storage for uploaded documents
-- Email delivery integration
+- Provider-specific email deliverability and templates
 - Advanced reporting and export
 - Redis-backed cache and notification delivery
 - Docker deployment

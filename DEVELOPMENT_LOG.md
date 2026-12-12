@@ -310,3 +310,34 @@
 
 **Next phase**
 - Phase 13 — Documentation, Deployment, and Final Verification.
+
+## Phase 13 — Documentation, Deployment, and Final Verification
+
+**Status:** Complete
+
+**Implemented**
+- Documented local setup and production release procedures, including Waitress,
+  PostgreSQL, static asset collection, and private upload storage.
+- Added production configuration for PostgreSQL, optional database TLS,
+  environment-driven SMTP, trusted CSRF origins, and an explicitly trusted
+  reverse-proxy HTTPS header.
+- Production settings fail closed for missing PostgreSQL credentials,
+  `DJANGO_ALLOWED_HOSTS`, a strong secret, or a non-console email backend.
+- Updated architecture, database, requirements, UML, and README documentation.
+- Added read/unread notification-history filters and preserved the filter while
+  navigating paginated results.
+- Company verification approval and rejection now notify the affected account.
+
+**Validation**
+- Full suite: 68 tests passed.
+- Django system and migration drift checks passed; no new migrations required.
+- Production `manage.py check --deploy` passed with test-only settings; startup
+  rejection for missing `DJANGO_ALLOWED_HOSTS` was verified.
+- `collectstatic --noinput` copied 128 assets; generated output was cleaned up.
+- Waitress served the WSGI application successfully with an HTTP 200 smoke test.
+- Secret-pattern scan found only environment placeholders and settings
+  references; no credentials were added.
+- `git diff --check` passed.
+
+Production database, SMTP, reverse-proxy, and media-storage connectivity still
+requires verification in the deployment environment.

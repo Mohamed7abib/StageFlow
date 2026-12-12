@@ -13,9 +13,21 @@ class NotificationListView(LoginRequiredMixin, ListView):
     paginate_by = 20
 
     def get_queryset(self):
-        return Notification.objects.filter(
+        notifications = Notification.objects.filter(
             recipient=self.request.user,
         ).order_by("-created_at", "-pk")
+        state = self.request.GET.get("state", "all")
+        if state == "read":
+            notifications = notifications.filter(is_read=True)
+        elif state == "unread":
+            notifications = notifications.filter(is_read=False)
+        return notifications
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        state = self.request.GET.get("state", "all")
+        context["state_filter"] = state if state in {"all", "read", "unread"} else "all"
+        return context
 
 
 class NotificationStateView(LoginRequiredMixin, View):

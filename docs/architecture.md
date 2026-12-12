@@ -138,9 +138,12 @@ unauthorized access and file handling.
 
 ## 9. Scalability and Deployment
 
-The initial deployment unit is a WSGI Django process with PostgreSQL and media
-storage. Stateless sessions may use a database-backed or Redis-backed session
-store in production. Static files use a collectstatic deployment process.
+The deployment unit is a Waitress WSGI process behind a trusted TLS reverse
+proxy, with PostgreSQL and a private persistent media volume. Stateless
+sessions may use a database-backed or Redis-backed session store in production.
+Static files use a collectstatic deployment process and are served separately
+from private uploads. See the [deployment guide](deployment.md) for required
+environment variables and release steps.
 The modular boundaries allow later extraction of notification delivery or
 document processing but do not require microservices.
 

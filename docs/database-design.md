@@ -43,6 +43,7 @@ creation rather than repeated nullable role records.
 industry, description, location, website, contact information, registration
 documents, and verification state. Verification is maintained separately from
 authentication so inactive accounts and unverified companies remain distinct.
+Administrator verification decisions notify the company account.
 
 ### Teacher domain
 
@@ -94,9 +95,9 @@ application, report, and company-related notifications without forcing nullable
 foreign keys.
 
 `ActivityLog` stores actor, action, human-readable description, remote IP
-address, user-agent, and creation timestamp. The request
-middleware records successful authenticated write requests without storing
-submitted form content. Entries are immutable through Django administration.
+address, user-agent, and creation timestamp. The request middleware records
+successful authenticated write requests without storing submitted form
+content. Entries are immutable through Django administration.
 
 ## 3. Entity Relationship Overview
 

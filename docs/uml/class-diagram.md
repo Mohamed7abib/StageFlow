@@ -107,6 +107,8 @@ classDiagram
         +String action
         +Text description
         +IPAddress ipAddress
+        +String userAgent
+        +DateTime createdAt
     }
 
     User "1" -- "0..1" StudentProfile

@@ -127,7 +127,7 @@ JavaScript, Chart.js, SQLite in local development, and PostgreSQL in production.
 |---|---|---|
 | FR-7.1 | Notifications have title, message, recipient, creation time, and read state. | Must |
 | FR-7.2 | Notifications may relate to an offer, application, report, or company profile. | Must |
-| FR-7.3 | Users have a notification history with unread filtering. | Must |
+| FR-7.3 | Users have a notification history with read/unread filtering. | Must |
 | FR-7.4 | Users can mark notifications as read or unread. | Must |
 | FR-7.5 | Application, verification, feedback, and report events generate notifications. | Must |
 
@@ -160,8 +160,8 @@ JavaScript, Chart.js, SQLite in local development, and PostgreSQL in production.
 8. Accepted candidates count toward available position capacity.
 9. A student may normally withdraw only Pending or Under Review applications.
 10. Accepted applications cannot be changed back to Pending.
-11. Rejected applications cannot be accepted unless an administrator explicitly
-   restores/reopens the application.
+11. Rejected applications remain terminal in the current workflow; administrators
+   use the same validated transition rules and cannot bypass that state.
 12. Status changes, report decisions, and company verification create notifications.
 13. A teacher may act only on assigned students/internships.
 14. Private documents are never accessible through a guessed URL.

@@ -166,3 +166,22 @@ class AdminDashboardTests(TestCase):
         self.client.post(changelist, post_data)
         self.offer.refresh_from_db()
         self.assertTrue(self.offer.is_active)
+
+    def test_company_verification_updates_notify_the_company(self):
+        self.client.force_login(self.admin)
+        changelist = reverse("admin:companies_companyprofile_changelist")
+        self.client.post(
+            changelist,
+            {
+                "action": "verify_companies",
+                "_selected_action": [str(self.company.pk)],
+            },
+        )
+        self.company.refresh_from_db()
+        self.assertEqual(
+            self.company.verification_status,
+            CompanyProfile.VerificationStatus.VERIFIED,
+        )
+        notification = Notification.objects.get(recipient=self.company_user)
+        self.assertEqual(notification.title, "Company verification approved")
+        self.assertEqual(notification.related_object, self.company)

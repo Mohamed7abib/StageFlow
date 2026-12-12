@@ -46,6 +46,28 @@ class NotificationCenterTests(TestCase):
         self.assertNotContains(response, self.other_notification.title)
         self.assertEqual(response.context["notification_unread_count"], 1)
 
+    def test_history_can_filter_read_and_unread_records(self):
+        read_notification = Notification.objects.create(
+            recipient=self.user,
+            title="Already read",
+            message="Read update.",
+            is_read=True,
+        )
+        self.client.force_login(self.user)
+        unread_response = self.client.get(
+            reverse("notifications:list"),
+            {"state": "unread"},
+        )
+        self.assertContains(unread_response, self.notification.title)
+        self.assertNotContains(unread_response, read_notification.title)
+
+        read_response = self.client.get(
+            reverse("notifications:list"),
+            {"state": "read"},
+        )
+        self.assertContains(read_response, read_notification.title)
+        self.assertNotContains(read_response, self.notification.title)
+
     def test_list_is_paginated_and_html_is_escaped(self):
         for index in range(21):
             Notification.objects.create(
@@ -54,9 +76,13 @@ class NotificationCenterTests(TestCase):
                 message="<script>alert('unsafe')</script>",
             )
         self.client.force_login(self.user)
-        response = self.client.get(reverse("notifications:list"))
+        response = self.client.get(
+            reverse("notifications:list"),
+            {"state": "unread"},
+        )
         self.assertEqual(response.context["paginator"].count, 22)
         self.assertEqual(len(response.context["notifications"]), 20)
+        self.assertContains(response, "?page=2&amp;state=unread")
         self.assertNotContains(response, "<script>alert")
         self.assertContains(response, "&lt;script&gt;")
 
