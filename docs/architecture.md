@@ -132,6 +132,8 @@ unauthorized access and file handling.
 - Parameterized ORM queries.
 - Environment-based secret and database configuration.
 - Audit records for administrative and status-changing actions.
+- Activity middleware records successful authenticated write routes without
+  storing request bodies; activity records are read-only in Django admin.
 - PDF/private-document download endpoints that test authorization.
 
 ## 9. Scalability and Deployment

@@ -1,12 +1,17 @@
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
+from django.http import Http404
 from django.shortcuts import redirect, render
 from django.utils import timezone
 
+from accounts.models import User
 from accounts.views import RoleRequiredMixin
 from applications.models import InternshipApplication
+from companies.models import CompanyProfile
 from internships.models import InternshipOffer
+from notifications.models import Notification
 from supervision.models import Evaluation, Internship, InternshipReport, SupervisionAssignment
+from .models import ActivityLog
 
 
 def home(request):
@@ -169,5 +174,50 @@ class TeacherDashboardView(RoleRequiredMixin):
 class AdminDashboardView(RoleRequiredMixin):
     allowed_roles = ("admin",)
 
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and (
+            request.user.role != "admin" or not request.user.is_staff
+        ):
+            raise Http404
+        return super().dispatch(request, *args, **kwargs)
+
     def get(self, request):
-        return render(request, "core/admin_dashboard.html")
+        dashboard_stats = {
+            "users": User.objects.count(),
+            "active_users": User.objects.filter(is_active=True).count(),
+            "students": User.objects.filter(role=User.Role.STUDENT).count(),
+            "teachers": User.objects.filter(role=User.Role.TEACHER).count(),
+            "companies": CompanyProfile.objects.count(),
+            "pending_companies": CompanyProfile.objects.filter(
+                verification_status=CompanyProfile.VerificationStatus.PENDING,
+            ).count(),
+            "offers": InternshipOffer.objects.count(),
+            "published_offers": InternshipOffer.objects.filter(
+                is_active=True,
+                company__verification_status=CompanyProfile.VerificationStatus.VERIFIED,
+                application_deadline__gte=timezone.localdate(),
+            ).count(),
+            "applications": InternshipApplication.objects.count(),
+            "pending_applications": InternshipApplication.objects.filter(
+                status=InternshipApplication.Status.PENDING,
+            ).count(),
+            "accepted_applications": InternshipApplication.objects.filter(
+                status=InternshipApplication.Status.ACCEPTED,
+            ).count(),
+            "active_internships": Internship.objects.filter(
+                status=Internship.Status.ACTIVE,
+            ).count(),
+            "reports_to_review": InternshipReport.objects.filter(
+                status=InternshipReport.Status.PENDING,
+            ).count(),
+            "unread_notifications": Notification.objects.filter(is_read=False).count(),
+        }
+        recent_activity = ActivityLog.objects.select_related("actor")[:12]
+        return render(
+            request,
+            "core/admin_dashboard.html",
+            {
+                "dashboard_stats": dashboard_stats,
+                "recent_activity": recent_activity,
+            },
+        )

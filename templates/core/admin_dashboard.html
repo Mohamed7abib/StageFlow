@@ -3,10 +3,46 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div><h1 class="h3 mb-1">Administrator dashboard</h1><p class="text-secondary mb-0">{{ request.user.email }}</p></div>
-    <a class="btn btn-primary" href="/admin/">Open administration</a>
+    <a class="btn btn-primary" href="{% url 'admin:index' %}"><i class="bi bi-gear me-1"></i>Open administration</a>
 </div>
-<div class="row g-3">
-    <div class="col-md-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h6">User management</h2><p class="text-secondary mb-0">Create teacher accounts, activate users, and deactivate accounts.</p></div></div></div>
-    <div class="col-md-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h6">Company verification</h2><p class="text-secondary mb-0">Approve or reject company verification requests.</p></div></div></div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Users</div><div class="fs-3 fw-semibold">{{ dashboard_stats.users }}</div><div class="small text-secondary">{{ dashboard_stats.active_users }} active</div></div></div></div>
+    <div class="col-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Companies awaiting verification</div><div class="fs-3 fw-semibold">{{ dashboard_stats.pending_companies }}</div><div class="small text-secondary">{{ dashboard_stats.companies }} total companies</div></div></div></div>
+    <div class="col-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Live internship offers</div><div class="fs-3 fw-semibold">{{ dashboard_stats.published_offers }}</div><div class="small text-secondary">{{ dashboard_stats.offers }} total offers</div></div></div></div>
+    <div class="col-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Applications</div><div class="fs-3 fw-semibold">{{ dashboard_stats.applications }}</div><div class="small text-secondary">{{ dashboard_stats.pending_applications }} pending · {{ dashboard_stats.accepted_applications }} accepted</div></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Students</div><div class="fs-4 fw-semibold">{{ dashboard_stats.students }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Teachers</div><div class="fs-4 fw-semibold">{{ dashboard_stats.teachers }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Active internships</div><div class="fs-4 fw-semibold">{{ dashboard_stats.active_internships }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="small text-secondary">Reports to review</div><div class="fs-4 fw-semibold">{{ dashboard_stats.reports_to_review }}</div></div></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <h2 class="h5">Management</h2>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action px-0" href="{% url 'admin:accounts_user_changelist' %}"><i class="bi bi-people me-2"></i>Users and teacher accounts</a>
+                <a class="list-group-item list-group-item-action px-0" href="{% url 'admin:companies_companyprofile_changelist' %}"><i class="bi bi-building me-2"></i>Company verification</a>
+                <a class="list-group-item list-group-item-action px-0" href="{% url 'admin:internships_internshipoffer_changelist' %}"><i class="bi bi-briefcase me-2"></i>Internship offers</a>
+                <a class="list-group-item list-group-item-action px-0" href="{% url 'admin:applications_internshipapplication_changelist' %}"><i class="bi bi-file-earmark-text me-2"></i>Applications</a>
+                <a class="list-group-item list-group-item-action px-0" href="{% url 'admin:supervision_supervisionassignment_changelist' %}"><i class="bi bi-person-workspace me-2"></i>Supervision assignments</a>
+                <a class="list-group-item list-group-item-action px-0" href="{% url 'admin:core_activitylog_changelist' %}"><i class="bi bi-clock-history me-2"></i>Activity log</a>
+            </div>
+        </div></div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">Recent activity</h2><a class="small" href="{% url 'admin:core_activitylog_changelist' %}">View all</a></div>
+            <div class="table-responsive"><table class="table align-middle mb-0">
+                <thead class="table-light"><tr><th>Activity</th><th>Actor</th><th class="text-end">Time</th></tr></thead>
+                <tbody>
+                    {% for activity in recent_activity %}
+                    <tr><td><div class="fw-semibold">{{ activity.action }}</div><div class="small text-secondary">{{ activity.description }}</div></td><td>{{ activity.actor.email|default:"Deleted account" }}</td><td class="text-end text-nowrap small text-secondary">{{ activity.created_at|date:"M j, P" }}</td></tr>
+                    {% empty %}<tr><td colspan="3" class="text-center text-secondary py-4">No write activity has been recorded yet.</td></tr>{% endfor %}
+                </tbody>
+            </table></div>
+        </div></div>
+    </div>
 </div>
 {% endblock %}

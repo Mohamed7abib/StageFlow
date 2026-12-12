@@ -131,6 +131,17 @@ state change is scoped to the signed-in recipient and state changes require
 CSRF-protected POST requests. Application, report, and evaluation workflows
 create in-app notifications for the relevant student, company, or supervisor.
 
+## Administration and Activity
+
+The role-protected administrator dashboard reports current user, company,
+offer, application, internship, and report counts from the database. Django
+administration provides user activation, company verification, verified-offer
+publishing, supervision assignment, and application review actions. Application
+status actions reuse the transactional workflow service. Successful signed-in
+write requests are logged with the route, response status, remote IP, and
+user-agent; request bodies are never recorded. Activity entries are read-only
+in Django administration.
+
 ## Documentation
 
 - [Requirements](docs/requirements.md)

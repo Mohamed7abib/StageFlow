@@ -93,8 +93,10 @@ optional generic relation metadata. The generic relation is used for offer,
 application, report, and company-related notifications without forcing nullable
 foreign keys.
 
-`ActivityLog` stores actor, action, human-readable description, optional object
-metadata, and IP address/User-Agent if the request supplies them.
+`ActivityLog` stores actor, action, human-readable description, remote IP
+address, user-agent, and creation timestamp. The request
+middleware records successful authenticated write requests without storing
+submitted form content. Entries are immutable through Django administration.
 
 ## 3. Entity Relationship Overview
 
